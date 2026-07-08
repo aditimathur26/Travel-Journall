@@ -43,7 +43,7 @@ type SortOption = 'latest' | 'popular';
     FooterComponent,
   ],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss',
+  styleUrl: './home.component.css',
 })
 export class HomeComponent {
   /** Inject the services using the modern `inject()` function. */
