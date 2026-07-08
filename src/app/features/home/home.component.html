@@ -17,18 +17,12 @@
       </div>
       <div class="stories__sort-inline">
         <span class="sort-label">Sort by</span>
-        <button
-          class="sort-pill"
-          [class.sort-pill--active]="sortOption() === 'latest'"
-          (click)="onSortChange('latest')"
-        >
+        <button class="sort-pill" [class.sort-pill--active]="sortOption() === 'latest'"
+          (click)="onSortChange('latest')">
           Latest
         </button>
-        <button
-          class="sort-pill"
-          [class.sort-pill--active]="sortOption() === 'popular'"
-          (click)="onSortChange('popular')"
-        >
+        <button class="sort-pill" [class.sort-pill--active]="sortOption() === 'popular'"
+          (click)="onSortChange('popular')">
           Popular
         </button>
       </div>
@@ -37,41 +31,37 @@
     <div class="stories__layout">
       <!-- Sidebar (categories + search) -->
       <aside class="stories__sidebar">
-        <app-sidebar
-          [categories]="categories"
-          [activeCategory]="activeCategory()"
-          (categoryChange)="onCategoryChange($event)"
-        />
-
         <!-- Inline search below sidebar on desktop -->
         <div class="stories__search-wrapper">
           <app-search (searchChange)="onSearchChange($event)" />
         </div>
+        <app-sidebar [categories]="categories" [activeCategory]="activeCategory()"
+          (categoryChange)="onCategoryChange($event)" />
       </aside>
 
       <!-- Main column: blog grid -->
       <div class="stories__main">
         @if (visibleBlogs().length > 0) {
-          <div class="stories__grid">
-            @for (blog of visibleBlogs(); track blog.id) {
-              <app-blog-card [blog]="blog" />
-            }
-          </div>
+        <div class="stories__grid">
+          @for (blog of visibleBlogs(); track blog.id) {
+          <app-blog-card [blog]="blog" />
+          }
+        </div>
         } @else {
-          <div class="stories__empty">
-            <p>No stories match your search. Try a different keyword or category.</p>
-          </div>
+        <div class="stories__empty">
+          <p>No stories match your search. Try a different keyword or category.</p>
+        </div>
         }
 
         @if (hasMore()) {
-          <div class="stories__load">
-            <button type="button" class="stories__load-button" (click)="onLoadMore()">
-              Load More Stories
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-          </div>
+        <div class="stories__load">
+          <button type="button" class="stories__load-button" (click)="onLoadMore()">
+            Load More Stories
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+        </div>
         }
       </div>
     </div>
@@ -97,7 +87,7 @@
 
     <div class="packages__grid">
       @for (pkg of packages; track pkg.id) {
-        <app-package-card [pkg]="pkg" />
+      <app-package-card [pkg]="pkg" />
       }
     </div>
   </div>
