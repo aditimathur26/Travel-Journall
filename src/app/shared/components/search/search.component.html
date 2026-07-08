@@ -1,0 +1,18 @@
+<!-- Search bar -->
+<div class="search">
+  <span class="search__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="7" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  </span>
+  <input
+    class="search__input"
+    type="search"
+    name="query"
+    placeholder="Search stories by title..."
+    [(ngModel)]="query"
+    (input)="onSearch()"
+    aria-label="Search stories"
+  />
+</div>

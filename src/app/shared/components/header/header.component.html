@@ -1,0 +1,42 @@
+<!-- Sticky top navigation bar -->
+<header class="header">
+  <div class="header__inner">
+    <!-- Logo / brand -->
+    <a class="header__logo" href="#home" (click)="closeMenu()">
+      <span class="header__logo-mark">T</span>
+      <span class="header__logo-text">Travel-Journal</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="header__nav" aria-label="Primary">
+      @for (link of links; track link.href) {
+        <a class="header__link" [href]="link.href">{{ link.label }}</a>
+      }
+    </nav>
+
+    <!-- Hamburger button (mobile only) -->
+    <button
+      class="header__burger"
+      type="button"
+      [class.header__burger--active]="isMenuOpen()"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+  @if (isMenuOpen()) {
+    <nav class="header__mobile" aria-label="Mobile">
+      @for (link of links; track link.href) {
+        <a class="header__mobile-link" [href]="link.href" (click)="closeMenu()">
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+  }
+</header>

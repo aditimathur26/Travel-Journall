@@ -1,0 +1,20 @@
+<!-- Single blog card -->
+<article class="blog-card">
+  <div class="blog-card__media">
+    <img class="blog-card__image" [src]="blog().image" [alt]="blog().title" loading="lazy" />
+    <span class="blog-card__category">{{ blog().category }}</span>
+  </div>
+
+  <div class="blog-card__body">
+    <h3 class="blog-card__title">{{ blog().title }}</h3>
+    <p class="blog-card__description">{{ blog().description }}</p>
+
+    <div class="blog-card__meta">
+      <span class="blog-card__author">{{ blog().author }}</span>
+      <span class="blog-card__dot">•</span>
+      <span class="blog-card__date">{{ blog().date | date: 'mediumDate' }}</span>
+      <span class="blog-card__dot">•</span>
+      <span class="blog-card__read-time">{{ blog().readTime }}</span>
+    </div>
+  </div>
+</article>

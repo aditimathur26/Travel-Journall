@@ -1,0 +1,68 @@
+<!-- Site footer -->
+<footer class="footer">
+  <div class="footer__inner">
+    <!-- Brand column -->
+    <div class="footer__brand">
+      <a class="footer__logo" href="#home">
+        <span class="footer__logo-mark">T</span>
+        <span class="footer__logo-text">Travel-Journal</span>
+      </a>
+      <p class="footer__tagline">
+        A modern travel journal and packages magazine for people who love to wander.
+      </p>
+    </div>
+
+    <!-- Quick links -->
+    <nav class="footer__links" aria-label="Footer">
+      <h4 class="footer__heading">Quick Links</h4>
+      @for (link of links; track link.href) {
+        <a class="footer__link" [href]="link.href">{{ link.label }}</a>
+      }
+    </nav>
+
+    <!-- Social icons -->
+    <div class="footer__social">
+      <h4 class="footer__heading">Follow Us</h4>
+      <div class="footer__social-row">
+        @for (social of socials; track social.label) {
+          <a
+            class="footer__social-link"
+            [href]="social.href"
+            [attr.aria-label]="social.label"
+            [title]="social.label"
+          >
+            @switch (social.icon) {
+              @case ('instagram') {
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <line x1="17.5" y1="6.5" x2="17.5" y2="6.5" />
+                </svg>
+              }
+              @case ('twitter') {
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M22 5.8c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4 4 0 0 0-6.8 3.6A11.3 11.3 0 0 1 3 4.8a4 4 0 0 0 1.2 5.3c-.6 0-1.2-.2-1.7-.5a4 4 0 0 0 3.2 3.9c-.6.2-1.2.2-1.7.1a4 4 0 0 0 3.7 2.8A8 8 0 0 1 2 18.6a11.3 11.3 0 0 0 6.1 1.8c7.3 0 11.3-6 11.3-11.3v-.5c.8-.6 1.5-1.3 2-2.1z" />
+                </svg>
+              }
+              @case ('facebook') {
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z" />
+                </svg>
+              }
+              @case ('youtube') {
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M23 12s0-3.5-.4-5.2a2.8 2.8 0 0 0-2-2C18.8 4.4 12 4.4 12 4.4s-6.8 0-8.6.4a2.8 2.8 0 0 0-2 2C1 8.5 1 12 1 12s0 3.5.4 5.2a2.8 2.8 0 0 0 2 2c1.8.4 8.6.4 8.6.4s6.8 0 8.6-.4a2.8 2.8 0 0 0 2-2C23 15.5 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z" />
+                </svg>
+              }
+            }
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="footer__bottom">
+    <p class="footer__copy">© {{ year }} Travel-Journal. All rights reserved.</p>
+  </div>
+</footer>

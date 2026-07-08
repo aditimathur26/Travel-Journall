@@ -1,0 +1,113 @@
+<!-- Home page: assembles every section in order -->
+<app-header />
+
+<!-- 1. Featured story hero -->
+<app-hero [blog]="featuredBlog" />
+
+<!-- 2. Stories section -->
+<section class="stories" id="stories">
+  <div class="stories__container">
+    <div class="stories__header">
+      <div>
+        <span class="section-eyebrow">The Journal</span>
+        <h2 class="section-title">Latest Travel Stories</h2>
+        <p class="section-subtitle">
+          Hand-picked travel writing from our community of explorers around the world.
+        </p>
+      </div>
+      <div class="stories__sort-inline">
+        <span class="sort-label">Sort by</span>
+        <button
+          class="sort-pill"
+          [class.sort-pill--active]="sortOption() === 'latest'"
+          (click)="onSortChange('latest')"
+        >
+          Latest
+        </button>
+        <button
+          class="sort-pill"
+          [class.sort-pill--active]="sortOption() === 'popular'"
+          (click)="onSortChange('popular')"
+        >
+          Popular
+        </button>
+      </div>
+    </div>
+
+    <div class="stories__layout">
+      <!-- Sidebar (categories + search) -->
+      <aside class="stories__sidebar">
+        <app-sidebar
+          [categories]="categories"
+          [activeCategory]="activeCategory()"
+          (categoryChange)="onCategoryChange($event)"
+        />
+
+        <!-- Inline search below sidebar on desktop -->
+        <div class="stories__search-wrapper">
+          <app-search (searchChange)="onSearchChange($event)" />
+        </div>
+      </aside>
+
+      <!-- Main column: blog grid -->
+      <div class="stories__main">
+        @if (visibleBlogs().length > 0) {
+          <div class="stories__grid">
+            @for (blog of visibleBlogs(); track blog.id) {
+              <app-blog-card [blog]="blog" />
+            }
+          </div>
+        } @else {
+          <div class="stories__empty">
+            <p>No stories match your search. Try a different keyword or category.</p>
+          </div>
+        }
+
+        @if (hasMore()) {
+          <div class="stories__load">
+            <button type="button" class="stories__load-button" (click)="onLoadMore()">
+              Load More Stories
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Best selling packages -->
+<section class="packages" id="packages">
+  <div class="packages__container">
+    <div class="packages__header">
+      <div>
+        <span class="section-eyebrow">Curated Trips</span>
+        <h2 class="packages__title">
+          From Stories to Stamps:<br />
+          <span class="packages__title-accent">Our Best-Selling Journeys</span>
+        </h2>
+        <p class="section-subtitle">
+          Curated by our readers, crafted by our experts. These journeys take you exactly where the blog ends.
+        </p>
+      </div>
+      <button type="button" class="packages__view-all">View All Packages</button>
+    </div>
+
+    <div class="packages__grid">
+      @for (pkg of packages; track pkg.id) {
+        <app-package-card [pkg]="pkg" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 4. Newsletter subscription -->
+<app-newsletter />
+
+<!-- 5. Footer CTA / join up banner -->
+<app-footer-cta />
+
+<!-- 6. Footer -->
+<app-footer />

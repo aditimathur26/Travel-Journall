@@ -1,0 +1,53 @@
+<!-- Newsletter subscription (template-driven form) -->
+<section class="newsletter" id="contact">
+  <div class="newsletter__inner">
+    <div class="newsletter__text">
+      <h2 class="newsletter__title">Join the Travel-Journal newsletter</h2>
+      <p class="newsletter__subtitle">
+        Get our best travel stories and exclusive package deals delivered to your inbox every week.
+      </p>
+    </div>
+
+    <!-- Success state -->
+    @if (submitted()) {
+      <div class="newsletter__success">
+        <p>Thanks for subscribing! Check your inbox to confirm.</p>
+        <button type="button" class="newsletter__reset" (click)="reset()">
+          Subscribe another email
+        </button>
+      </div>
+    } @else {
+      <!-- Subscription form -->
+      <form class="newsletter__form" #f="ngForm" (ngSubmit)="onSubmit(f)" novalidate>
+        <div class="newsletter__field">
+          <input
+            class="newsletter__input"
+            type="email"
+            name="email"
+            placeholder="Enter your email address"
+            [(ngModel)]="email"
+            required
+            email
+            #emailRef="ngModel"
+            aria-label="Email address"
+          />
+
+          <!-- Validation messages -->
+          @if (emailRef.invalid && (emailRef.dirty || emailRef.touched)) {
+            <span class="newsletter__error">
+              @if (emailRef.errors?.['required']) {
+                Email is required.
+              } @else if (emailRef.errors?.['email']) {
+                Please enter a valid email address.
+              }
+            </span>
+          }
+        </div>
+
+        <button class="newsletter__button" type="submit" [disabled]="f.invalid">
+          Subscribe
+        </button>
+      </form>
+    }
+  </div>
+</section>
