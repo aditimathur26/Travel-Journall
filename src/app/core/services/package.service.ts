@@ -79,7 +79,7 @@ export class PackageService {
       price: 165000,
       rating: 5.0,
       image:
-        'https://images.unsplash.com/photo-1531366975-1b73b8d8776c?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1483347756197-71ef80e95f73?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?auto=format&fit=crop&w=800&q=80',
       description:
         'Chase the aurora borealis across glacial landscapes and geothermal hot springs.',
     },
@@ -115,7 +115,7 @@ export class PackageService {
       price: 74000,
       rating: 4.7,
       image:
-        'https://images.unsplash.com/photo-1583417319075-51c9a1cf6c3a?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?auto=format&fit=crop&w=800&q=80',
       description:
         'Ha Long Bay cruise, Hoi An lanterns, ancient temples, and street food trails.',
     },
